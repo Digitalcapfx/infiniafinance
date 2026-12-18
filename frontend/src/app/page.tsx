@@ -11,6 +11,7 @@ import MetierPicker from "@/components/home/MetierPicker";
 import Partners from "@/components/home/Partners";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { getAgencies, getCredits, getHome } from "@/lib/api";
+import { PARTENAIRES_PAR_DEFAUT } from "@/lib/partners";
 import { SLOGAN } from "@/lib/config";
 
 const DEFAULT_SECTION_TITLE = "La finance qui avance avec ceux qui font vivre nos marchés";
@@ -125,7 +126,7 @@ export default async function HomePage() {
 
       {/* 6. Confiance */}
       <KeyFigures items={data?.key_figures ?? []} />
-      <Partners items={data?.partners ?? []} />
+      <Partners items={data?.partners?.length ? data.partners : PARTENAIRES_PAR_DEFAUT} />
 
       {/* 7. Agences */}
       {troisAgences.length > 0 && (

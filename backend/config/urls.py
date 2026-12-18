@@ -9,6 +9,7 @@ from rest_framework.routers import DefaultRouter
 from apps.agencies.views import AgencyViewSet
 from apps.contact.views import ContactView
 from apps.content.views import ArticleViewSet, CategoryViewSet, FAQViewSet
+from apps.core.views import public_media
 from apps.core.views import HomeView, NewsletterView, NotificationViewSet, SiteSettingsView
 from apps.products.views import CreditProductViewSet, SavingsProductViewSet, SimulatorView
 
@@ -37,9 +38,11 @@ api = [
 ]
 
 urlpatterns = [
-    path("backoffice/", admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),  # /backoffice_infinia/ par défaut
     path("api/", include(api)),
 ]
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+elif getattr(settings, "SERVE_PUBLIC_MEDIA", False):
+    urlpatterns += [path("media/<path:path>", public_media, name="public-media")]

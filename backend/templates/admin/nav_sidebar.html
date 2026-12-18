@@ -5,7 +5,8 @@
     <span class="who"><strong>{% firstof user.get_short_name user.get_username %}</strong><small>{{ user.get_role_display|default:"Personnel" }}</small></span>
     <button type="button" class="nav-close" aria-label="Fermer le menu">{% icon "x" 22 %}</button>
   </div>
-  <a class="nav-home{% if request.path == '/backoffice/' %} active{% endif %}" href="{% url 'admin:index' %}">{% icon "layout-dashboard" %}<span>Tableau de bord</span></a>
+  {% url 'admin:index' as tableau_de_bord %}
+  <a class="nav-home{% if request.path == tableau_de_bord %} active{% endif %}" href="{{ tableau_de_bord }}">{% icon "layout-dashboard" %}<span>Tableau de bord</span></a>
   {% for app in available_apps|ordered %}
   <p class="nav-section">{{ app.name }}</p>
   <ul>

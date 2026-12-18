@@ -10,7 +10,7 @@ Site institutionnel, services en ligne, espace client et back-office d'**Infinia
 | Frontend | **Next.js 15** (App Router, TypeScript, Tailwind CSS v4) |
 | Backend / API | **Django 5.2** + Django REST Framework, JWT (SimpleJWT), OpenAPI (drf-spectacular) |
 | Base de données | SQLite en développement, **PostgreSQL** en production |
-| Back-office | Administration Django aux couleurs d'Infinia, avec tableau de bord (`/backoffice/`) |
+| Back-office | Administration Django aux couleurs d'Infinia, avec tableau de bord (`/backoffice_infinia/`) |
 
 ## Démarrage rapide (développement)
 
@@ -36,7 +36,7 @@ npm run dev                            # http://localhost:3000
 | Adresse | Contenu |
 |---|---|
 | http://localhost:3000 | Site public et espace client |
-| http://localhost:8000/backoffice/ | Back-office (admin@infinia-finance.cm / `Infinia@Admin2026`) |
+| http://localhost:8000/backoffice_infinia/ | Back-office (admin@infinia-finance.cm / `Infinia@Admin2026`) |
 | http://localhost:8000/api/docs/ | Documentation interactive de l'API (Swagger) |
 
 ⚠️ Les comptes et toutes les données de démonstration (taux, agences, téléphones) sont **fictifs** :

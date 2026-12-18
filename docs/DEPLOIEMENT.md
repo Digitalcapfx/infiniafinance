@@ -85,3 +85,47 @@ docker compose up -d --build     # les migrations s'appliquent au démarrage du 
 Le site s'installe sur téléphone et reste consultable sans réseau : voir
 [MOBILE-HORS-LIGNE.md](MOBILE-HORS-LIGNE.md). En production, il exige **HTTPS** et `/sw.js`
 ne doit pas être mis en cache par le proxy ou le CDN.
+
+## Déploiement du backend sur Google Cloud Run (service `infiniafinance`)
+
+Projet GCP `backend-infinia`, région `europe-west9` (Paris).
+
+| Élément | Valeur |
+|---|---|
+| Service Cloud Run | `infiniafinance` — https://infiniafinance-22269347221.europe-west9.run.app |
+| Back-office | https://www.infiniafinance.com/backoffice_infinia/ (relayé par le site, cf. BACK-OFFICE.md) |
+| Image | `europe-west9-docker.pkg.dev/backend-infinia/infiniafinance/backend:<date>` |
+| Base de données | base et utilisateur `infiniafinance` sur l'instance Cloud SQL `infinia-db` (PostgreSQL 17), via le socket `/cloudsql/…` |
+| Secrets (Secret Manager) | `infiniafinance-secret-key`, `infiniafinance-database-url`, `infiniafinance-admin-password` |
+| Fichiers envoyés | bucket privé `gs://backend-infinia-infiniafinance-media`, monté sur `/app/media` |
+| Compte de service | `infiniafinance@backend-infinia.iam.gserviceaccount.com` (Cloud SQL client, lecture des 3 secrets, écriture dans le bucket) |
+| Tâche ponctuelle | `infiniafinance-init` : a servi au chargement initial ; lance maintenant `changepassword_from_env` (récupération du mot de passe administrateur) |
+
+Particularités Cloud Run (pas de nginx devant Django) :
+
+- les fichiers statiques du back-office sont servis par **WhiteNoise** (`CompressedManifestStaticFilesStorage`) ;
+- `SERVE_PUBLIC_MEDIA=True` : Django sert uniquement `media/partenaires/`, `media/produits/` et
+  `media/actualites/` ; les pièces justificatives (`media/demandes/`) renvoient toujours 404 ;
+- `DATABASE_URL` au format `postgres://utilisateur:motdepasse@/infiniafinance?host=/cloudsql/backend-infinia:europe-west9:infinia-db` ;
+- `ADMIN_URL=backoffice_infinia/` et `CSRF_TRUSTED_ORIGINS` incluant `https://www.infiniafinance.com` et `https://infiniafinance.com` ;
+- le service démarre à 0 instance (pas de coût au repos ; première requête un peu plus lente).
+
+Mot de passe de l'administrateur (`admin@infinia-finance.cm`) :
+
+```bash
+gcloud secrets versions access latest --secret=infiniafinance-admin-password --project=backend-infinia
+```
+
+Mise à jour du backend :
+
+```bash
+cd backend
+IMG=europe-west9-docker.pkg.dev/backend-infinia/infiniafinance/backend:$(date +%Y%m%d-%H%M)
+docker build -t $IMG . && docker push $IMG
+gcloud run deploy infiniafinance --project=backend-infinia --region=europe-west9 --image=$IMG
+# les migrations s'appliquent au démarrage du conteneur
+```
+
+Côté site (Vercel), variables à définir puis redéployer :
+`NEXT_PUBLIC_API_URL` et `API_INTERNAL_URL` = `https://infiniafinance-22269347221.europe-west9.run.app/api`
+(ou `https://api.infiniafinance.com/api` une fois le domaine relié au service).

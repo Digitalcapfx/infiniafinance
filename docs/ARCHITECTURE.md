@@ -8,7 +8,7 @@ Navigateur (web / mobile)
         ▼
 Reverse proxy (Nginx / CDN / WAF)
    ├── /            → Next.js (rendu serveur + ISR, port 3000)
-   └── /api, /backoffice, /media → Django + Gunicorn (port 8000)
+   └── /api, /backoffice_infinia, /media → Django + Gunicorn (port 8000)
                                       ├── PostgreSQL (données)
                                       ├── Stockage fichiers (pièces justificatives, hors base)
                                       └── Services externes (SMTP, SMS, Mobile Money…)
@@ -17,7 +17,7 @@ Reverse proxy (Nginx / CDN / WAF)
 - **Next.js** affiche les pages. Les pages publiques sont rendues côté serveur et mises en cache
   60 secondes (ISR) : une modification dans le back-office apparaît sur le site en moins d'une minute.
   Si l'API est indisponible, les pages restent consultables (contenu de repli).
-- **Django** expose une API REST (`/api/…`) et le back-office (`/backoffice/`).
+- **Django** expose une API REST (`/api/…`) et le back-office (`/backoffice_infinia/`), relayé par le site sur `infiniafinance.com/backoffice_infinia/`.
   Toute règle métier (limites de montants, calcul du simulateur, transitions de statut) est appliquée
   côté serveur : le frontend ne fait que l'afficher.
 

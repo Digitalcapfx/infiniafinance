@@ -10,3 +10,4 @@ Pillow>=10.0
 # --- Production ---
 psycopg[binary]>=3.2
 gunicorn>=22.0
+whitenoise>=6.7

@@ -1,6 +1,61 @@
 # Guide du back-office
 
-Adresse : `https://<domaine-api>/backoffice/` (en local : http://localhost:8000/backoffice/).
+## Accès au back-office
+
+| Où | Adresse |
+|---|---|
+| **En ligne** | **https://www.infiniafinance.com/backoffice_infinia/** |
+| En ligne, adresse directe du serveur (secours) | https://infiniafinance-22269347221.europe-west9.run.app/backoffice_infinia/ |
+| En local (site) | http://localhost:3100/backoffice_infinia/ |
+| En local (Django directement) | http://localhost:8000/backoffice_infinia/ |
+
+L'ancienne adresse `/backoffice/` n'existe plus (erreur 404). L'adresse est réglable par la variable
+`ADMIN_URL` du backend (valeur par défaut : `backoffice_infinia/`) ; si elle change, modifier aussi
+`ADMIN_PATH` dans `frontend/next.config.ts`.
+
+**Comment ça marche.** Le site (Next.js, sur Vercel) relaie vers le serveur Django (Cloud Run) les
+adresses `/backoffice_infinia/…`, `/static/…` (thème du back-office) et `/media/…` (logos et images
+publiés). L'utilisateur reste sur `infiniafinance.com`. Le serveur Django est déduit de
+`NEXT_PUBLIC_API_URL` (on retire `/api`) ; la variable `BACKEND_ORIGIN` permet de le fixer autrement.
+Le service worker du site ne met jamais ces adresses en cache. Les domaines `www.infiniafinance.com`
+et `infiniafinance.com` figurent dans `CSRF_TRUSTED_ORIGINS` du backend : sans cela, la connexion
+serait refusée (erreur 403 « CSRF »).
+
+### Compte administrateur et mot de passe
+
+| | En ligne (Cloud Run) | En local (données de démonstration) |
+|---|---|---|
+| Identifiant | `admin@infinia-finance.cm` | `admin@infinia-finance.cm` |
+| Mot de passe | aléatoire, rangé dans Secret Manager (voir ci-dessous) | `Infinia@Admin2026` (créé par `seed_demo --admin`) |
+
+Le mot de passe en ligne n'est écrit nulle part en clair. Pour l'afficher (accès au projet GCP
+`backend-infinia` requis) :
+
+```bash
+gcloud secrets versions access latest --secret=infiniafinance-admin-password --project=backend-infinia
+```
+
+Bonnes pratiques :
+
+- à la première connexion, **changer ce mot de passe** (icône clé en haut à droite, ou menu
+  « Mot de passe » sur mobile) ; le secret ne sert alors plus que de trace du mot de passe initial ;
+- créer **un compte par personne** (menu Utilisateurs) avec le bon rôle, plutôt que partager le compte
+  administrateur ;
+- mot de passe oublié par un agent : un administrateur le redéfinit depuis la fiche de l'utilisateur
+  (lien « formulaire de modification du mot de passe ») ;
+- administrateur bloqué (plus aucun compte administrateur utilisable) : définir un nouveau mot de passe
+  dans le secret, puis relancer la tâche de récupération :
+
+```bash
+python3 -c "import secrets;print(secrets.token_urlsafe(18),end='')" \
+  | gcloud secrets versions add infiniafinance-admin-password --data-file=- --project=backend-infinia
+gcloud run jobs execute infiniafinance-init --project=backend-infinia --region=europe-west9 --wait
+```
+
+(la commande `changepassword_from_env` remet le mot de passe de `DJANGO_SUPERUSER_EMAIL` à la valeur de
+`DJANGO_SUPERUSER_PASSWORD`, toutes deux fournies à la tâche.)
+
+- ne pas mettre de lien « Admin » visible sur le site public : garder l'adresse en favori.
 
 ## Apparence (thème Infinia)
 

@@ -23,5 +23,11 @@ CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])  # noqa: F40
 # nouvelle version du back-office, et nginx peut les mettre en cache longtemps.
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"},
+    # WhiteNoise : empreinte dans le nom + compression gzip/brotli, servis par Django lui-même
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+
+# Médias publics (logos des partenaires, images des produits et articles) servis par Django quand
+# il n'y a pas de nginx devant (Cloud Run). Les pièces justificatives (demandes/) ne le sont jamais.
+SERVE_PUBLIC_MEDIA = env.bool("SERVE_PUBLIC_MEDIA", default=False)  # noqa: F405
+PUBLIC_MEDIA_PREFIXES = ("partenaires/", "produits/", "actualites/")

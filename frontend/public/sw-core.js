@@ -23,6 +23,8 @@ const NETWORK_TIMEOUT_MS = 4000;
 
 /** Pages jamais mises en cache (données personnelles). */
 const PRIVATE = [/^\/espace-client/];
+/** Back-office et fichiers Django relayés par le site : jamais interceptés. */
+const BACKEND = /^\/(backoffice_infinia|static|media)(\/|$)/;
 
 const sameOrigin = (url) => url.origin === self.location.origin;
 const isPrivate = (pathname) => PRIVATE.some((re) => re.test(pathname));
@@ -97,6 +99,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (!sameOrigin(url)) return;              // API et sites tiers : jamais interceptés
+  if (BACKEND.test(url.pathname)) return;     // back-office : toujours en direct, jamais en cache
   if (isRsc(req, url)) return;                // navigation interne Next : en échec, Next recharge la page (gérée ci-dessous)
 
   if (req.mode === "navigate") return event.respondWith(handleNavigation(req, url));

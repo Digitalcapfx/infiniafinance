@@ -48,6 +48,8 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # Sert les fichiers statiques (thème du back-office) sans nginx, ex. sur Cloud Run
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -153,6 +155,10 @@ SPECTACULAR_SETTINGS = {
 
 CORS_ALLOWED_ORIGINS = env("CORS_ALLOWED_ORIGINS")
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000")
+# Adresse du back-office. Le site (Next.js) relaie /backoffice_infinia/ vers Django : le formulaire de
+# connexion est donc envoyé depuis le domaine du site, qui doit figurer parmi les origines de confiance.
+ADMIN_URL = env("ADMIN_URL", default="backoffice_infinia/")
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[FRONTEND_URL])
 
 # --- E-mails ---
 vars().update(env.email_url("EMAIL_URL", default="consolemail://"))

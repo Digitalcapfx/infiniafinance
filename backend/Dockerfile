@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 RUN SECRET_KEY=build python manage.py collectstatic --noinput \
+    && chmod -R a+rX /app/staticfiles \
     && useradd --create-home infinia && mkdir -p /app/media && chown -R infinia /app/media
 USER infinia
 

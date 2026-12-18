@@ -52,3 +52,19 @@ class NotificationViewSet(mixins.ListModelMixin, mixins.UpdateModelMixin, viewse
         if getattr(self, "swagger_fake_view", False):
             return Notification.objects.none()
         return Notification.objects.filter(user=self.request.user)
+
+
+def public_media(request, path):
+    """Médias publics en production sans nginx (Cloud Run) : logos, images produits et articles.
+
+    Les pièces justificatives (demandes/…) ne sont jamais servies ici : 404.
+    """
+    from django.conf import settings
+    from django.http import Http404
+    from django.views.static import serve
+
+    if not path.startswith(getattr(settings, "PUBLIC_MEDIA_PREFIXES", ())) or ".." in path:
+        raise Http404
+    response = serve(request, path, document_root=settings.MEDIA_ROOT)
+    response["Cache-Control"] = "public, max-age=3600"
+    return response
