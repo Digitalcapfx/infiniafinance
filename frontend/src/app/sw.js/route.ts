@@ -21,7 +21,7 @@ const ASSET_DIRS = ["images", "partners", "brand", "icons"];
 
 function listAssets(): string[] {
   const root = path.join(process.cwd(), "public");
-  const out: string[] = ["/favicon.png", "/manifest.webmanifest"];
+  const out: string[] = ["/favicon.ico", "/favicon.png", "/manifest.webmanifest"];
   const walk = (dir: string) => {
     for (const name of readdirSync(path.join(root, dir))) {
       const rel = `${dir}/${name}`;

@@ -22,7 +22,16 @@ export const metadata: Metadata = {
   description:
     "Infinia Finance SA, établissement de microfinance au Cameroun : épargne journalière, crédit petit commerce, " +
     "financements PME et services numériques pour les commerçants, artisans et travailleurs de l'informel.",
-  icons: { icon: "/favicon.png", apple: "/icons/apple-touch-icon.png" },
+  // favicon.ico (16/32/48 px) pour les navigateurs et Google, PNG pour les écrans haute résolution
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icons/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/icons/apple-touch-icon.png",
+  },
   appleWebApp: { capable: true, title: "Infinia", statusBarStyle: "default" },
   formatDetection: { telephone: true },
   openGraph: {
