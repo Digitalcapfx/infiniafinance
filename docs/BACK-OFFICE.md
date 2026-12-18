@@ -5,6 +5,7 @@
 | Où | Adresse |
 |---|---|
 | **En ligne** | **https://www.infiniafinance.com/backoffice_infinia/** |
+| **Page de connexion** | **https://www.infiniafinance.com/backoffice_infinia/login/?next=/backoffice_infinia/** |
 | En ligne, adresse directe du serveur (secours) | https://infiniafinance-22269347221.europe-west9.run.app/backoffice_infinia/ |
 | En local (site) | http://localhost:3100/backoffice_infinia/ |
 | En local (Django directement) | http://localhost:8000/backoffice_infinia/ |
@@ -28,7 +29,8 @@ serait refusée (erreur 403 « CSRF »).
 | Identifiant | `admin@infinia-finance.cm` | `admin@infinia-finance.cm` |
 | Mot de passe | aléatoire, rangé dans Secret Manager (voir ci-dessous) | `Infinia@Admin2026` (créé par `seed_demo --admin`) |
 
-Le mot de passe en ligne n'est écrit nulle part en clair. Pour l'afficher (accès au projet GCP
+Le mot de passe en ligne n'est jamais écrit dans ce dépôt (il est public). Il est rangé dans Secret
+Manager et recopié dans `docs/ACCES-PRIVE.md`, fichier **local, ignoré par git**, à conserver en lieu sûr. Pour l'afficher (accès au projet GCP
 `backend-infinia` requis) :
 
 ```bash
