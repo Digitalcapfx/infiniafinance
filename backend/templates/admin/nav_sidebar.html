@@ -1,0 +1,22 @@
+{% load infinia_theme %}
+<nav class="sticky infinia-nav" id="nav-sidebar" aria-label="Menu du back-office">
+  <div class="nav-drawer-head">
+    <span class="avatar">{{ user.first_name|default:user.email|first|upper }}</span>
+    <span class="who"><strong>{% firstof user.get_short_name user.get_username %}</strong><small>{{ user.get_role_display|default:"Personnel" }}</small></span>
+    <button type="button" class="nav-close" aria-label="Fermer le menu">{% icon "x" 22 %}</button>
+  </div>
+  <a class="nav-home{% if request.path == '/backoffice/' %} active{% endif %}" href="{% url 'admin:index' %}">{% icon "layout-dashboard" %}<span>Tableau de bord</span></a>
+  {% for app in available_apps|ordered %}
+  <p class="nav-section">{{ app.name }}</p>
+  <ul>
+    {% for model in app.models %}
+    <li><a href="{{ model.admin_url }}" class="{% if model.admin_url in request.path|urlencode %}active{% endif %}">{% model_icon model.object_name %}<span>{{ model.name }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  <div class="nav-drawer-foot">
+    <a href="{{ site_url }}" target="_blank" rel="noopener">{% icon "external-link" %}<span>Voir le site</span></a>
+    <a href="{% url 'admin:password_change' %}">{% icon "key-round" %}<span>Mot de passe</span></a>
+  </div>
+</nav>
+<div class="nav-backdrop" hidden></div>

@@ -1,0 +1,21 @@
+<section class="infinia-dashboard" aria-label="Indicateurs">
+  <div class="welcome">
+    <div>
+      <strong>Bonjour {{ user.first_name|default:user.email }}</strong>
+      <p>Voici les dossiers qui attendent une action aujourd'hui.</p>
+    </div>
+    <div class="quick">
+      <a href="{% url 'admin:demandes_creditrequest_changelist' %}?status__exact=soumise">Traiter les crédits</a>
+      <a class="alt" href="{{ site_url }}" target="_blank" rel="noopener">Voir le site</a>
+    </div>
+  </div>
+  <div class="infinia-kpis">
+    {% for k in kpis %}
+    <a class="infinia-kpi{% if k.alert %} alert{% endif %}" href="{{ k.url }}">
+      <span class="value">{{ k.value }}</span>
+      <span class="label">{{ k.label }}</span>
+      <span class="hint">{{ k.hint }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

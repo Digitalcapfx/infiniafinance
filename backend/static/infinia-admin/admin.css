@@ -1,0 +1,183 @@
+/*
+ * Thème du back-office aux couleurs de la charte Infinia Finance SA.
+ * Bleu #1C449C · Cyan #23BEEB · Orange #F36921 · Texte bleu nuit #112849.
+ * Règle de la charte : le logo est posé sur fond clair (en-tête blanc), jamais sur le bleu.
+ */
+:root {
+  --infinia-blue: #1c449c;
+  --infinia-blue-dark: #15357a;
+  --infinia-cyan: #23beeb;
+  --infinia-cyan-soft: #e6f7fd;
+  --infinia-orange: #f36921;
+  --infinia-orange-dark: #d9561a;
+  --infinia-night: #112849;
+  --infinia-mist: #f4f8fc;
+
+  --primary: var(--infinia-blue);
+  --secondary: var(--infinia-blue);
+  --accent: var(--infinia-orange);
+  --primary-fg: #fff;
+
+  --body-fg: var(--infinia-night);
+  --body-bg: #fff;
+  --body-quiet-color: #5a6b85;
+  --body-loud-color: var(--infinia-night);
+
+  --header-color: var(--infinia-night);
+  --header-branding-color: var(--infinia-blue);
+  --header-bg: #fff;
+  --header-link-color: var(--infinia-blue);
+
+  --breadcrumbs-fg: #c9d6f0;
+  --breadcrumbs-link-fg: #fff;
+  --breadcrumbs-bg: var(--infinia-blue);
+
+  --link-fg: var(--infinia-blue);
+  --link-hover-color: var(--infinia-orange);
+  --link-selected-fg: var(--infinia-orange);
+
+  --hairline-color: #e6edf5;
+  --border-color: #d5deea;
+  --darkened-bg: var(--infinia-mist);
+  --selected-bg: var(--infinia-cyan-soft);
+  --selected-row: #fff4ec;
+
+  --button-fg: #fff;
+  --button-bg: var(--infinia-blue);
+  --button-hover-bg: var(--infinia-blue-dark);
+  --default-button-bg: var(--infinia-orange);
+  --default-button-hover-bg: var(--infinia-orange-dark);
+  --object-tools-bg: var(--infinia-blue);
+  --object-tools-hover-bg: var(--infinia-orange);
+
+  --font-family-primary: "Montserrat", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- En-tête ---------- */
+#header {
+  height: auto;
+  padding: 12px 40px;
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--infinia-blue) 0 70%, var(--infinia-orange) 70% 100%) 1;
+  box-shadow: 0 4px 18px rgba(17, 40, 73, .06);
+}
+#branding { display: flex; align-items: center; gap: 18px; }
+#branding a.infinia-brand { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+#branding img { height: 54px; width: auto; display: block; }
+#branding .infinia-title { display: flex; flex-direction: column; line-height: 1.25; }
+#branding .infinia-title strong {
+  font-family: "Michroma", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400; font-size: 1.05rem; color: var(--infinia-blue);
+}
+#branding .infinia-title span {
+  font-size: .68rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--infinia-orange);
+}
+#user-tools { color: var(--body-quiet-color); font-weight: 500; }
+#user-tools a { border-bottom: none; color: var(--infinia-blue); }
+#user-tools a:hover { color: var(--infinia-orange); text-decoration: none; }
+#logout-form button { color: var(--infinia-blue); border-bottom: none; }
+#logout-form button:hover { color: var(--infinia-orange); }
+
+/* ---------- Titres ---------- */
+#content h1 {
+  font-family: "Michroma", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400; color: var(--infinia-blue); font-size: 1.35rem;
+}
+#content h1::after {
+  content: ""; display: block; width: 72px; height: 4px; margin-top: 10px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--infinia-blue) 0 55%, var(--infinia-orange) 55% 100%);
+}
+div.breadcrumbs { padding: 12px 40px; font-weight: 500; }
+
+/* ---------- Modules, tableaux ---------- */
+.module { border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(17, 40, 73, .05); }
+.module h2, .module caption, .inline-group h2 {
+  background: var(--infinia-blue); font-weight: 600; letter-spacing: .04em;
+}
+/* Titres de section (liens) : blanc sur bleu, jamais bleu sur bleu */
+.module h2 a, .module caption a, .module caption a.section:link, .module caption a.section:visited,
+#nav-sidebar .module caption a.section:link, #nav-sidebar .module caption a.section:visited {
+  color: #fff; font-weight: 600;
+}
+.module caption a:hover { color: var(--infinia-cyan); }
+#nav-sidebar .current-app caption a.section:link, #nav-sidebar .current-app caption a.section:visited {
+  color: var(--infinia-cyan);
+}
+#changelist-filter { border-radius: 14px; overflow: hidden; }
+#changelist-filter h2 { background: var(--infinia-blue); }
+#changelist-filter li.selected a { color: var(--infinia-orange) !important; }
+thead th, tfoot td { background: var(--infinia-mist); color: var(--infinia-blue); }
+thead th a:link, thead th a:visited { color: var(--infinia-blue); }
+
+/* ---------- Boutons ---------- */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  border-radius: 999px; padding: 10px 18px; font-weight: 600;
+}
+.object-tools a:link, .object-tools a:visited { border-radius: 999px; }
+.submit-row { border-radius: 14px; background: var(--infinia-mist); border: none; }
+.submit-row a.deletelink { border-radius: 999px; }
+
+/* ---------- Barre latérale ---------- */
+#nav-sidebar .current-model { background: var(--infinia-cyan-soft); }
+.toggle-nav-sidebar { color: var(--infinia-blue); }
+
+/* ---------- Messages ---------- */
+ul.messagelist li { border-radius: 10px; margin: 0 40px 8px; }
+
+/* ---------- Tableau de bord ---------- */
+.infinia-dashboard { margin: 0 0 30px; }
+.infinia-dashboard .welcome {
+  background: var(--infinia-mist); border-radius: 18px; padding: 22px 26px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.infinia-dashboard .welcome p { margin: 4px 0 0; color: var(--body-quiet-color); }
+.infinia-dashboard .welcome strong { font-family: "Michroma", Arial, sans-serif; font-weight: 400; color: var(--infinia-blue); font-size: 1.05rem; }
+.infinia-dashboard .quick a {
+  display: inline-block; margin-left: 8px; padding: 9px 16px; border-radius: 999px; font-weight: 600;
+  background: var(--infinia-orange); color: #fff; text-decoration: none;
+}
+.infinia-dashboard .quick a.alt { background: #fff; color: var(--infinia-blue); border: 2px solid var(--infinia-blue); }
+.infinia-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.infinia-kpi {
+  display: block; text-decoration: none; background: #fff; border: 1px solid var(--hairline-color);
+  border-radius: 16px; padding: 18px 20px; box-shadow: 0 6px 24px rgba(17, 40, 73, .05);
+  border-top: 4px solid var(--infinia-cyan); transition: transform .15s;
+}
+.infinia-kpi:hover { transform: translateY(-2px); text-decoration: none; }
+.infinia-kpi.alert { border-top-color: var(--infinia-orange); }
+.infinia-kpi .value {
+  display: block; font-family: "Michroma", Arial, sans-serif; font-size: 1.6rem; color: var(--infinia-blue);
+}
+.infinia-kpi .label { display: block; margin-top: 6px; font-weight: 600; color: var(--infinia-night); }
+.infinia-kpi .hint { display: block; margin-top: 2px; font-size: .75rem; color: var(--body-quiet-color); }
+
+/* ---------- Pied de page ---------- */
+#footer .infinia-footer {
+  text-align: center; padding: 18px; font-size: .75rem; color: var(--body-quiet-color);
+  border-top: 1px solid var(--hairline-color);
+}
+
+/* ---------- Page de connexion ---------- */
+body.login { background: var(--infinia-mist); }
+body.login #container {
+  border-radius: 22px; overflow: hidden; border: none; margin-top: 70px;
+  box-shadow: 0 20px 60px rgba(17, 40, 73, .12);
+}
+body.login #header { padding: 28px 30px 18px; justify-content: center; box-shadow: none; }
+body.login #branding a.infinia-brand { flex-direction: column; gap: 10px; text-align: center; }
+body.login #branding img { height: 110px; }
+body.login #branding .infinia-title { align-items: center; }
+body.login #content { padding: 10px 30px 30px; }
+body.login .submit-row { background: none; padding: 1em 0 0; }
+body.login .submit-row input { width: 100%; background: var(--infinia-orange); }
+body.login .submit-row input:hover { background: var(--infinia-orange-dark); }
+body.login input[type=text], body.login input[type=password] {
+  border-radius: 10px; padding: 10px 12px; border: 1px solid var(--border-color);
+}
+body.login input:focus { outline: 3px solid rgba(35, 190, 235, .35); border-color: var(--infinia-cyan); }
+
+@media (max-width: 767px) {
+  #header { padding: 10px 16px; }
+  #branding img { height: 42px; }
+  div.breadcrumbs { padding: 10px 16px; }
+}

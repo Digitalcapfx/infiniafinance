@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/*
+ * Charte graphique Infinia Finance SA (v1.0, nov. 2026)
+ * Répartition conseillée : blanc 60 %, bleu 25 %, cyan 10 %, orange 5 %.
+ * Texte courant : bleu nuit #112849. Titres : Michroma. Texte : Montserrat.
+ */
+@theme {
+  --color-infinia-blue: #1c449c;      /* Bleu institutionnel */
+  --color-infinia-blue-dark: #15357a;
+  --color-infinia-cyan: #23beeb;      /* Cyan énergie : aplats et filets */
+  --color-infinia-cyan-soft: #e6f7fd;
+  --color-infinia-orange: #f36921;    /* Orange accent (5 %) */
+  --color-infinia-orange-dark: #d9561a;
+  --color-infinia-night: #112849;     /* Bleu nuit : texte courant */
+  --color-infinia-anthracite: #2d3748;
+  --color-infinia-mist: #f4f8fc;      /* Fond clair */
+
+  --font-display: var(--font-michroma), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-montserrat), Helvetica, Arial, sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-infinia-night antialiased;
+}
+
+h1, h2, h3 {
+  @apply font-display text-infinia-blue;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-infinia-cyan);
+  outline-offset: 2px;
+}
+
+/* Classes utilitaires de la marque (Tailwind v4 : @utility) */
+@utility container-infinia {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/*
+ * Mobile first : sur téléphone, une liste de cartes devient un carrousel horizontal
+ * (défilement au doigt, aimantation sur chaque carte). À partir de « sm », on repasse
+ * en grille avec les classes sm:grid… ajoutées à côté.
+ */
+@utility rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility rail-item {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+/* Filet double bleu + orange, repris de la charte */
+@utility filet {
+  @apply flex h-1 w-20 overflow-hidden rounded-full;
+  background: linear-gradient(90deg, var(--color-infinia-blue) 0 55%, var(--color-infinia-orange) 55% 100%);
+}
+
+/* Sous-titre espacé façon bandeau « FINANCE » */
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.3em] text-infinia-orange;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-infinia-blue text-white hover:bg-infinia-blue-dark;
+}
+@utility btn-accent {
+  @apply btn bg-infinia-orange text-white hover:bg-infinia-orange-dark;
+}
+@utility btn-outline {
+  @apply btn border-2 border-infinia-blue text-infinia-blue hover:bg-infinia-blue hover:text-white;
+}
+@utility btn-light {
+  @apply btn bg-white text-infinia-blue hover:bg-infinia-cyan-soft;
+}
+
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-slate-100 bg-white shadow-[0_8px_30px_rgba(17,40,73,0.06)];
+}
+
+@utility field-label {
+  @apply mb-1.5 block text-sm font-semibold text-infinia-night;
+}
+@utility field-input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-infinia-night
+    placeholder:text-slate-400 focus:border-infinia-cyan focus:outline-none focus:ring-2 focus:ring-infinia-cyan/30;
+}
+@utility field-error {
+  @apply mt-1 text-xs font-medium text-red-600;
+}
+
+@utility prose-infinia {
+  & p {
+    @apply mb-4 leading-relaxed text-infinia-anthracite;
+  }
+}

@@ -1,0 +1,62 @@
+{% extends "admin/index.html" %}
+{% load infinia_admin infinia_theme log %}
+{% block nav-sidebar %}{% include "admin/nav_sidebar.html" %}{% endblock %}
+{% block content_title %}<h1>Tableau de bord</h1>{% endblock %}
+{% block content %}
+{% infinia_kpis as kpis %}
+<section class="v2-welcome">
+  <div>
+    <strong>Bonjour {{ user.first_name|default:user.email }}</strong>
+    <p>Voici les dossiers qui attendent une action aujourd'hui.</p>
+    <small class="v2-sync"><span class="pulse" aria-hidden="true"></span>Actualisé automatiquement · dernière mise à jour à <time></time></small>
+  </div>
+  <div class="quick">
+    <a class="btn-o" href="{% url 'admin:demandes_creditrequest_changelist' %}?status__exact=soumise">{% icon "inbox" 16 %} Traiter les crédits</a>
+    <a class="btn-w" href="{{ site_url }}" target="_blank" rel="noopener">{% icon "external-link" 16 %} Voir le site</a>
+  </div>
+</section>
+<div class="v2-kpis">
+  {% for k in kpis %}
+  <a class="v2-kpi{% if k.alert %} alert{% endif %}" href="{{ k.url }}">
+    <span class="ic">{% cycle "hand-coins" "folder" "coins" "user-plus" "mail" "send" as ic silent %}{% icon ic 20 %}</span>
+    <span class="value">{{ k.value }}</span>
+    <span class="label">{{ k.label }}</span>
+    <span class="hint">{{ k.hint }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% recent_credits as dossiers %}
+<div class="v2-dash-grid">
+<section class="v2-card">
+  <header><h2>Crédits à traiter</h2><a href="{% url 'admin:demandes_creditrequest_changelist' %}">Tout voir {% icon "arrow-right" 14 %}</a></header>
+  <table class="v2-table">
+    <thead><tr><th>Référence</th><th>Client</th><th>Produit</th><th>Montant</th><th>Statut</th><th>Reçu</th></tr></thead>
+    <tbody>
+      {% for d in dossiers %}
+      <tr>
+        <td><a href="{% url 'admin:demandes_creditrequest_change' d.pk %}"><strong>{{ d.reference }}</strong></a></td>
+        <td>{{ d.first_name }} {{ d.last_name }}<small>{{ d.city }}</small></td>
+        <td>{{ d.product.name|default:"—" }}</td>
+        <td class="num">{{ d.amount|fcfa }}</td>
+        <td>{{ d|status_badge }}</td>
+        <td><small>il y a {{ d.created_at|timesince }}</small></td>
+      </tr>
+      {% empty %}<tr><td colspan="6">Aucun dossier en attente.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="v2-card v2-recent">
+  <header><h2>Mes actions récentes</h2></header>
+  {% get_admin_log 8 as admin_log for_user user %}
+  <ul class="v2-activity">
+    {% for entry in admin_log %}
+    <li><span class="dot {% if entry.is_addition %}add{% elif entry.is_deletion %}del{% else %}chg{% endif %}"></span>
+      <div>{% if entry.get_admin_url and not entry.is_deletion %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% else %}{{ entry.object_repr }}{% endif %}
+      <small>{{ entry.content_type.name|capfirst }} · il y a {{ entry.action_time|timesince }}</small></div></li>
+    {% empty %}<li class="empty">Aucune action pour le moment.</li>{% endfor %}
+  </ul>
+</section>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

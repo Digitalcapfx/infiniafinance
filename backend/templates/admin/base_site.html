@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+{% load static infinia_theme %}
+{# en-tête clair (logo sur fond clair, charte), menu latéral bleu nuit #}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Infinia Finance SA – Back-office{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="icon" type="image/png" href="{% static 'infinia-admin/favicon.png' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'infinia-admin/admin.css' %}">
+<link rel="stylesheet" href="{% static 'infinia-admin/theme.css' %}">
+<script src="{% static 'infinia-admin/statuts.js' %}" defer></script>
+<script src="{% static 'infinia-admin/mot-de-passe.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'infinia-admin/mobile.css' %}">
+<script src="{% static 'infinia-admin/mobile.js' %}" defer></script>
+{% if user.is_active and user.is_staff %}<script src="{% static 'infinia-admin/mise-a-jour.js' %}" defer></script>{% endif %}
+{% endblock %}
+
+{% block branding %}
+{% if user.is_active and user.is_staff %}
+<button type="button" class="nav-burger" aria-controls="nav-sidebar" aria-expanded="false" aria-label="Ouvrir le menu">{% icon "menu" 22 %}</button>
+{% endif %}
+<div id="branding">
+  <a class="infinia-brand" href="{% url 'admin:index' %}">
+    <img src="{% static 'infinia-admin/logo.png' %}" alt="Infinia Finance SA">
+    <span class="infinia-title"><strong>Back-office</strong><span>Avec Infinia Finance, osez plus grand</span></span>
+  </a>
+</div>
+{% if user.is_active and user.is_staff %}
+<button type="button" class="search-toggle" aria-controls="infinia-search" aria-expanded="false" aria-label="Rechercher un dossier">{% icon "search" 20 %}</button>
+<form class="infinia-search" id="infinia-search" action="{% url 'admin:demandes_creditrequest_changelist' %}" method="get" role="search">
+  {% icon "search" 16 %}
+  <input type="search" name="q" placeholder="Rechercher un dossier : référence, nom, téléphone…" aria-label="Rechercher un dossier de crédit">
+</form>
+{% endif %}
+{% endblock %}
+
+{% block usertools %}
+{% if has_permission %}
+<div id="user-tools" class="infinia-user">
+  <span class="avatar">{{ user.first_name|default:user.email|first|upper }}</span>
+  <span class="who"><strong>{% firstof user.get_short_name user.get_username %}</strong><small>{{ user.get_role_display|default:"Personnel" }}</small></span>
+  <a href="{{ site_url }}" target="_blank" rel="noopener" title="Voir le site">{% icon "external-link" 16 %}</a>
+  <a href="{% url 'admin:password_change' %}" title="Mot de passe">{% icon "key-round" 16 %}</a>
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}
+    <button type="submit" title="Déconnexion">{% icon "log-out" 16 %}</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block footer %}
+<div class="infinia-footer">© Infinia Finance SA · Établissement de microfinance de deuxième catégorie · Accès réservé au personnel habilité</div>
+{% endblock %}

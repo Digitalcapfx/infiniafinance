@@ -1,0 +1,164 @@
+/* Back-office Infinia : adaptation téléphone et tablette (chargé après theme.css).
+   ≤ 1024 px : menu en tiroir, en-tête compact, recherche repliable.
+   ≤ 767 px  : tableaux en cartes, filtres repliables, formulaires pleine largeur. */
+
+/* Éléments propres au mobile : masqués sur ordinateur */
+.nav-burger, .search-toggle, .nav-drawer-head, .nav-drawer-foot, .nav-backdrop, .filtres-toggle { display: none; }
+.nav-burger, .search-toggle, .nav-close, .filtres-toggle { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 1024px) {
+  /* ---- En-tête compact ---- */
+  #header { gap: 8px; padding: 8px 12px; flex-wrap: wrap; }
+  #branding { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  #branding img { height: 36px; }
+  .infinia-title > span { display: none; }               /* slogan : visible sur ordinateur et à la connexion */
+  .infinia-title strong { font-size: .85rem; }
+  .infinia-user { gap: 6px; }
+  .infinia-user .who,
+  .infinia-user > a { display: none; }                   /* repris dans le menu tiroir */
+  .infinia-user .avatar { width: 34px; height: 34px; font-size: .85rem; }
+  .nav-burger, .search-toggle { display: grid; place-items: center; flex: 0 0 auto; width: 42px; height: 42px; padding: 0;
+    border: 0; border-radius: 12px; background: var(--infinia-mist); color: var(--infinia-blue); }
+  .nav-burger:focus-visible, .search-toggle:focus-visible, .nav-close:focus-visible, .filtres-toggle:focus-visible { outline: 3px solid rgba(35,190,235,.45); }
+  .search-toggle[aria-expanded="true"] { background: var(--infinia-blue); color: #fff; }
+  #header .infinia-search { order: 10; flex: 1 0 100%; max-width: none; }
+  body:not(.search-open) #header .infinia-search { display: none; }
+  body.search-open #header .infinia-search { display: block; }
+  .infinia-search input { font-size: 16px; }             /* évite le zoom automatique d'iOS */
+
+  /* ---- Menu latéral → tiroir ---- */
+  #main { display: block; }
+  .main > #nav-sidebar.infinia-nav, .main.shifted > #nav-sidebar.infinia-nav, #nav-sidebar.infinia-nav {
+    display: block; position: fixed; inset: 0 auto 0 0; z-index: 60; width: min(84vw, 310px); height: 100vh; height: 100dvh;
+    margin: 0; padding: 0 12px calc(24px + env(safe-area-inset-bottom)); visibility: hidden; transform: translateX(-100%);
+    transition: transform .25s ease, visibility 0s linear .25s; box-shadow: 0 0 40px rgba(17,40,73,.35); overscroll-behavior: contain; }
+  body.nav-open #nav-sidebar.infinia-nav { visibility: visible; transform: none; transition: transform .25s ease; }
+  body.nav-open { overflow: hidden; }
+  .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(17,40,73,.5); }
+  .nav-backdrop[hidden] { display: none; }
+  .nav-drawer-head { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 1; margin: 0 -12px 8px;
+    padding: 14px 12px 14px 16px; background: var(--side); border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; }
+  .nav-drawer-head .avatar { flex: 0 0 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--infinia-orange); color: #fff; font-weight: 700; }
+  .nav-drawer-head .who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+  .nav-drawer-head .who strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-drawer-head .who small { color: var(--side-fg); font-size: .72rem; }
+  .nav-close { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 12px;
+    background: rgba(255,255,255,.08); color: #fff; }
+  .nav-drawer-foot { display: block; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.1); }
+  #nav-sidebar.infinia-nav a { min-height: 44px; box-sizing: border-box; }   /* cible tactile */
+
+  /* ---- Fil d'Ariane et titres ---- */
+  div.breadcrumbs { position: static; margin: 0; padding: 12px 16px 0; font-size: .78rem; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #content { padding: 12px 16px 24px; }
+  #content h1 { font-size: 1.25rem; }
+  .v2-toast { right: 16px; left: 16px; bottom: 16px; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav-sidebar.infinia-nav, body.nav-open #nav-sidebar.infinia-nav { transition: none !important; }
+}
+
+@media (max-width: 767px) {
+  #header { padding: 6px 10px; }
+  .infinia-title strong { display: none; }               /* logo seul : la place va aux boutons */
+  #content { padding: 10px 12px 24px; }
+
+  /* ---- Tableaux en cartes (listes et tableau de bord) ---- */
+  table.table-cartes, table.table-cartes tbody { display: block; width: 100%; }
+  table.table-cartes thead { display: none; }
+  table.table-cartes tr { display: block; margin: 0 0 12px; padding: 6px 14px; background: #fff; border-radius: 14px;
+    box-shadow: var(--shadow); border: 1px solid var(--hairline-color); }
+  table.table-cartes tr.selected { border-color: var(--infinia-cyan); box-shadow: 0 0 0 2px rgba(35,190,235,.3); }
+  #changelist table.table-cartes td, #changelist table.table-cartes tbody th, table.table-cartes td, table.table-cartes tbody th {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 0 !important;
+    border: 0; border-bottom: 1px solid var(--hairline-color); text-align: right; white-space: normal !important; font-size: 13.5px; }
+  table.table-cartes tr > :last-child { border-bottom: 0; }
+  table.table-cartes td::before, table.table-cartes tbody th::before { content: attr(data-label); flex: 0 0 auto; max-width: 45%;
+    text-align: left; color: var(--body-quiet-color); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  table.table-cartes td:not([data-label])::before, table.table-cartes td[data-label=""]::before { content: none; }
+  table.table-cartes td > *, table.table-cartes th > * { min-width: 0; overflow-wrap: anywhere; }
+  table.table-cartes tbody th a { font-weight: 700; }
+  /* case à cocher : en tête de carte, bien visible */
+  #result_list.table-cartes td.action-checkbox { justify-content: flex-start; }
+  #result_list.table-cartes td.action-checkbox::before { content: "Sélectionner"; }
+  #result_list.table-cartes input[type=checkbox] { width: 22px; height: 22px; }
+
+  /* ---- Liste : outils, filtres, actions ---- */
+  #changelist { display: flex; flex-direction: column; }
+  #changelist .changelist-form-container { order: 2; width: 100%; }
+  #changelist .results { overflow: visible; background: transparent; box-shadow: none; }
+  #changelist #toolbar { padding: 10px 0; background: transparent; }
+  #changelist #toolbar form { display: flex; flex-wrap: wrap; gap: 8px; }
+  #changelist #toolbar #searchbar { flex: 1 1 100%; width: 100%; box-sizing: border-box; height: 44px; font-size: 16px; }
+  #changelist #toolbar input[type=submit] { flex: 1; height: 44px; }
+  #changelist .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; background: transparent; }
+  #changelist .actions label, #changelist .actions select { flex: 1 1 100%; width: 100%; font-size: 16px; }
+  #changelist .actions .button { flex: 1; min-height: 44px; }
+  .object-tools { float: none; display: flex; margin: 0 0 10px; padding: 0; }
+  .object-tools li { flex: 1; }
+  .object-tools a:link, .object-tools a:visited { display: flex; justify-content: center; padding: 12px 16px; }
+  .filtres-toggle { order: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px;
+    margin: 0 0 10px; border: 1px solid var(--border-color); border-radius: 12px; background: #fff; color: var(--infinia-blue); font-weight: 600; }
+  .filtres-toggle[aria-expanded="true"] { background: var(--infinia-blue); border-color: var(--infinia-blue); color: #fff; }
+  .filtres-toggle .badge { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--infinia-orange); color: #fff; font-size: .72rem; }
+  #changelist-filter { order: 1; flex: none !important; width: 100% !important; margin: 0 0 12px; box-sizing: border-box; border-radius: 14px; }
+  #changelist-filter:not(.ouvert) { display: none; }
+  #changelist-filter li a { display: block; padding: 6px 0; }
+  .paginator { padding: 12px; border-radius: 14px; line-height: 2.4; }
+
+  /* ---- Fiches ---- */
+  .form-row { padding: 12px 14px; }
+  .aligned .form-row, .aligned .form-row > div { display: block; }
+  .aligned label { display: block; float: none; width: auto; padding: 0 0 6px; }
+  .aligned .help, .aligned p.help, form .aligned div.help, form .aligned p.file-upload, form .aligned ul { margin-left: 0 !important; padding-left: 0 !important; }
+  form .aligned div.checkbox-row label { display: inline; }
+  input[type=text], input[type=email], input[type=number], input[type=tel], input[type=url], input[type=password],
+  input[type=search], select, textarea, .vTextField, .vLargeTextField { width: 100% !important; max-width: 100%; box-sizing: border-box; font-size: 16px; }
+  .pwd-wrap { display: block; width: 100%; }
+  .readonly { overflow-wrap: anywhere; }
+  .inline-group, .inline-group .tabular { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .inline-group .tabular table { min-width: 560px; }
+  fieldset.module { min-width: 0; }
+  .submit-row { position: static; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; box-shadow: var(--shadow); }
+  .submit-row input, .submit-row a.deletelink, .submit-row a.closelink { width: 100%; margin: 0 !important; box-sizing: border-box; min-height: 44px; text-align: center; }
+  .submit-row a.deletelink { display: flex; align-items: center; justify-content: center; }
+  .v2-conflit { flex-direction: column; align-items: stretch; }
+
+  /* ---- Tableau de bord ---- */
+  .v2-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .v2-kpi .value { font-size: 1rem; }
+  .v2-table-wrap, .v2-card { overflow: visible; }
+  .v2-table.table-cartes tr { box-shadow: none; }
+
+  /* ---- Connexion : formulaire seul, pleine largeur ---- */
+  body.login #main { display: block; }
+  body.login #container { min-height: 100vh; min-height: 100dvh; }
+  body.login #header, body.login #content { width: 100%; max-width: 420px; box-sizing: border-box; }
+  body.login #content { padding: 20px; }
+  body.login .submit-row { position: static; box-shadow: none; padding: 0; }
+  body.login .submit-row input { width: 100%; min-height: 48px; }
+}
+
+/* ---- Corrections après essai sur téléphone ---- */
+@media (max-width: 1024px) {
+  /* responsive.css de Django met l'en-tête en colonne : on le garde sur une ligne */
+  body #header { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; }
+  body #header #branding { flex: 1 1 0; justify-content: flex-start; }
+  body #header #user-tools.infinia-user { margin: 0; padding: 0; line-height: 1; text-align: right; flex: 0 0 auto; }
+  #user-tools.infinia-user > a { display: none; }
+  #user-tools.infinia-user .who { display: none; }
+}
+@media (max-width: 767px) {
+  /* cellule = libellé à gauche, contenu (une ou plusieurs lignes) à droite */
+  #changelist table.table-cartes td, #changelist table.table-cartes tbody th, table.table-cartes td, table.table-cartes tbody th {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; justify-items: end; }
+  table.table-cartes td::before, table.table-cartes tbody th::before { grid-column: 1; grid-row: 1 / span 4; align-self: center; max-width: none; }
+  table.table-cartes td > *, table.table-cartes tbody th > * { grid-column: 2; }
+  table.table-cartes td small { color: var(--body-quiet-color); }
+  #result_list.table-cartes td.action-checkbox { justify-items: start; }
+  body:not(.login) #content-main form .form-row { padding: 12px 14px; }
+  .aligned .form-row > div, .aligned .form-row .flex-container { width: auto !important; max-width: 100%; box-sizing: border-box; }
+  .aligned .form-row .flex-container { display: block; }
+  body.login #content-main form .form-row { padding: 0 0 14px; }
+}

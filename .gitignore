@@ -1,0 +1,22 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/.env
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/.env*.local
+# Divers
+.DS_Store
+# Documents internes et images de référence (hors dépôt public)
+*.pdf
+/contenu.jpeg
+/image.jpeg
+/logo.jpg
+# Divers
+*.tsbuildinfo
+*.log

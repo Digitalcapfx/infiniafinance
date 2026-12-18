@@ -1,0 +1,12 @@
+# --- Cœur ---
+Django>=5.2,<6
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+django-cors-headers>=4.4
+django-filter>=24.0
+drf-spectacular>=0.27
+django-environ>=0.11
+Pillow>=10.0
+# --- Production ---
+psycopg[binary]>=3.2
+gunicorn>=22.0
