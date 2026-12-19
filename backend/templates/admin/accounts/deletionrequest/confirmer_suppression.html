@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Accueil</a> › <a href="{% url 'admin:accounts_deletionrequest_changelist' %}">Demandes de suppression de compte</a> › Confirmation</div>{% endblock %}
+{% block content %}
+<div class="v2-conflit" role="alert" style="margin-bottom:18px">
+  <span><strong>Action irréversible.</strong> Le compte en ligne, les pré-demandes non validées, leurs pièces justificatives,
+  les messages de contact et l'inscription à la newsletter seront définitivement supprimés.
+  Les dossiers validés / débloqués sont conservés (obligations légales) et seulement détachés du compte.</span>
+</div>
+<div class="module">
+  <table style="width:100%">
+    <thead><tr><th>Référence</th><th>Demandeur</th><th>E-mail / téléphone</th><th>Compte en ligne trouvé</th></tr></thead>
+    <tbody>
+    {% for d, compte in demandes %}
+      <tr><td><strong>{{ d.reference }}</strong></td><td>{{ d.full_name }}{% if d.from_account %}<br><small>depuis l'espace client</small>{% endif %}</td>
+        <td>{{ d.email|default:"—" }}<br><small>{{ d.phone|default:"" }}</small></td>
+        <td>{% if compte %}{{ compte.email }}{% else %}Aucun (seules les données liées à l'e-mail seront supprimées){% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<form method="post">{% csrf_token %}
+  {% for d, compte in demandes %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ d.pk }}">{% endfor %}
+  <input type="hidden" name="action" value="supprimer_donnees">
+  <input type="hidden" name="confirmer" value="oui">
+  <div class="submit-row" style="position:static">
+    <input type="submit" class="default" value="Oui, supprimer définitivement">
+    <a href="{% url 'admin:accounts_deletionrequest_changelist' %}" class="closelink">Annuler</a>
+  </div>
+</form>
+{% endblock %}

@@ -86,6 +86,7 @@ Pièces (`documents`, jusqu'à 6) : PDF, JPG ou PNG, 5 Mo maximum, contenu véri
 | Méthode | Route | Corps |
 |---|---|---|
 | POST | `/contact/` | `{full_name, phone, email?, subject, message, agency?}` |
+| POST | `/auth/suppression/` | `{full_name, email?, phone?, client_number?, reason?}` — demande de suppression de compte (e-mail ou téléphone obligatoire ; avec un jeton JWT, rattachée au compte connecté). Réponse : `{reference}`. Limite : scope `formulaires` |
 | POST | `/newsletter/` | `{email}` |
 | GET/PATCH | `/notifications/`, `/notifications/{id}/` | Notifications du client 🔒 (`{is_read: true}`) |
 

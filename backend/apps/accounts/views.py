@@ -10,9 +10,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenObtainPairView
 
-from apps.core.throttles import AuthThrottle
-from apps.core.utils import audit
+from apps.core.throttles import AuthThrottle, FormulaireThrottle
+from apps.core.utils import audit, notify_staff
 
+from .deletion_serializers import DeletionRequestSerializer
 from .models import User
 from .serializers import (ChangePasswordSerializer, InfiniaTokenSerializer, PasswordResetConfirmSerializer,
                           PasswordResetRequestSerializer, RegisterSerializer, UserSerializer)
@@ -94,3 +95,27 @@ class PasswordResetConfirmView(APIView):
         user.save()
         audit("mot_de_passe_reinitialise", user.email, actor=user, request=request)
         return Response({"detail": "Mot de passe réinitialisé."})
+
+
+class DeletionRequestView(generics.CreateAPIView):
+    """Demande de suppression de compte et des données associées (publique ou depuis l'espace client).
+
+    La réponse ne dit jamais si un compte existe pour l'e-mail indiqué.
+    """
+    serializer_class = DeletionRequestSerializer
+
+    throttle_classes = [FormulaireThrottle]
+
+    def perform_create(self, serializer):
+        user = self.request.user if self.request.user.is_authenticated else None
+        extra = {}
+        if user is not None:
+            extra = {"user": user, "from_account": True, "email": user.email,
+                     "full_name": serializer.validated_data.get("full_name") or user.get_full_name() or user.email}
+        dreq = serializer.save(**extra)
+        audit("demande_suppression_recue", dreq.reference, request=self.request)
+        notify_staff(f"[Suppression de compte] {dreq.reference} – {dreq.full_name}",
+                     f"Nouvelle demande de suppression de compte.\n\nRéférence : {dreq.reference}\n"
+                     f"Depuis l'espace client : {'oui' if dreq.from_account else 'non (identité à vérifier)'}\n"
+                     f"Téléphone : {dreq.phone or '—'}\nE-mail : {dreq.email or '—'}\n\n"
+                     "À traiter dans le back-office : Utilisateurs et rôles › Demandes de suppression de compte.")

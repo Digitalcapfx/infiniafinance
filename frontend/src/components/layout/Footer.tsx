@@ -77,6 +77,7 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
           <div className="flex flex-wrap gap-4">
             <Link href="/mentions-legales" className="inline-flex min-h-10 items-center hover:text-infinia-orange">Mentions légales</Link>
             <Link href="/mentions-legales#donnees" className="inline-flex min-h-10 items-center hover:text-infinia-orange">Données personnelles</Link>
+            <Link href="/suppression-compte" className="inline-flex min-h-10 items-center hover:text-infinia-orange">Supprimer mon compte</Link>
             <Link href="/credits-photos" className="inline-flex min-h-10 items-center hover:text-infinia-orange">Crédits photos</Link>
           </div>
         </div>

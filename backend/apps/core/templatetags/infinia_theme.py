@@ -36,7 +36,8 @@ ICONS = {
  "menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>",
  "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
  "filter": "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>",
- "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>"
+ "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>",
+ "user-x": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\"/><line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\"/>"
 }
 
 MODEL_ICONS = {
@@ -44,7 +45,7 @@ MODEL_ICONS = {
     "savingsproduct": "piggy-bank", "creditproduct": "coins", "article": "newspaper", "category": "tags",
     "faq": "file-text", "agency": "map-pin", "sitesettings": "settings", "keyfigure": "chart-column",
     "partner": "handshake", "newslettersubscriber": "send", "notification": "bell", "auditlog": "shield-check",
-    "user": "users", "group": "key-round",
+    "user": "users", "group": "key-round", "deletionrequest": "user-x",
 }
 
 

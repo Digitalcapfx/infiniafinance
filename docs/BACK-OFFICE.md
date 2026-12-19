@@ -171,6 +171,41 @@ Le site se met à jour en moins d'une minute après chaque modification.
 Champs « liste » (avantages, pièces à fournir) : saisir au format
 `["Premier élément", "Deuxième élément"]`.
 
+## Demandes de suppression de compte
+
+Page publique : **https://www.infiniafinance.com/suppression-compte** (adresse à donner à Google Play /
+App Store comme « lien de suppression de compte »). Elle est aussi accessible depuis le pied de page
+(« Supprimer mon compte »), l'espace client (Mon profil) et les mentions légales.
+
+Le client y envoie une demande : connecté, elle est rattachée à son compte (identité déjà vérifiée) ;
+sinon il indique nom, e-mail ou téléphone, et l'identité doit être vérifiée. Le service client reçoit un
+e-mail d'alerte ; la demande apparaît dans **Utilisateurs et rôles › Demandes de suppression de compte**.
+
+Traitement (la suppression n'est jamais automatique) :
+
+1. **Vérifier l'identité** si la demande ne vient pas de l'espace client (rappel au numéro du dossier,
+   passage en agence…), puis action « 1. Identité vérifiée : prêt à supprimer ».
+2. **Action « 2. Supprimer le compte et les données (irréversible) »** — réservée aux administrateurs.
+   Une page de confirmation liste les demandes et le compte en ligne trouvé ; rien n'est supprimé avant
+   « Oui, supprimer définitivement ».
+3. Ou **« Refuser »**, après avoir écrit le motif dans les notes internes.
+
+Ce que fait la suppression (retrouvé par le compte et par l'adresse e-mail, jamais par le seul téléphone) :
+
+| Donnée | Sort |
+|---|---|
+| Compte en ligne et notifications | supprimés |
+| Pré-demandes d'ouverture de compte / de crédit non validées + pièces justificatives (fichiers effacés) | supprimées |
+| Dossiers **validés / débloqués** | **conservés** (obligations légales), détachés du compte en ligne |
+| Messages de contact, inscription newsletter | supprimés |
+| Comptes du personnel (agents, administrateurs) | refusés : à gérer dans « Utilisateurs » |
+| La demande de suppression elle-même | conservée comme preuve, avec le bilan chiffré |
+
+Le client reçoit un e-mail de confirmation, et chaque étape est notée dans le journal d'audit
+(`demande_suppression_recue`, `…_identite_verifiee`, `suppression_donnees_client`, `…_refusee`).
+Le code est dans `apps/accounts/services.py` (`erase_personal_data`) et testé dans
+`tests/test_suppression.py`.
+
 ## Journal d'audit
 
 *Paramètres du site → Journal d'audit* : liste en lecture seule des opérations sensibles

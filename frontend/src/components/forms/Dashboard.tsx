@@ -148,6 +148,16 @@ export default function Dashboard() {
               <Field label="Nouveau mot de passe" name="new_password" type="password" required autoComplete="new-password" />
               <button className="btn-primary">Mettre à jour</button>
             </form>
+            <div className="card p-6 text-sm md:col-span-2">
+              <h3 className="text-lg">Supprimer mon compte</h3>
+              <p className="mt-2 text-infinia-anthracite">
+                Vous pouvez demander la suppression de votre compte en ligne et des données associées. Cette action est
+                définitive.
+              </p>
+              <Link href="/suppression-compte" className="mt-4 inline-flex font-semibold text-red-600 hover:text-red-700">
+                Demander la suppression de mon compte
+              </Link>
+            </div>
           </div>
         )}
       </section>

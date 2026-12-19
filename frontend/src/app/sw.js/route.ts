@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 const PAGES = [
   "/", "/hors-ligne", "/epargne", "/financements", "/simulateur", "/services-en-ligne",
   "/ouvrir-un-compte", "/demande-credit", "/suivi-demande", "/agences", "/contact", "/faq",
-  "/actualites", "/a-propos",
+  "/actualites", "/a-propos", "/suppression-compte",
 ];
 
 /** Dossiers de public/ dont tous les fichiers sont préchargés (images, logos, icônes). */

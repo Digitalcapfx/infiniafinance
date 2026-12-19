@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import PageHero from "@/components/ui/PageHero";
 import { getSettings } from "@/lib/api";
@@ -20,6 +21,8 @@ export default async function MentionsPage() {
           nécessaire au traitement et aux obligations légales applicables aux établissements de microfinance.</p>
         <p>Conformément à la réglementation en vigueur au Cameroun, vous disposez d&apos;un droit d&apos;accès, de
           rectification et de suppression de vos données en écrivant à {s?.email}.</p>
+        <p>Pour supprimer votre compte en ligne et les données associées, utilisez la page{" "}
+          <Link href="/suppression-compte" className="font-semibold text-infinia-blue hover:text-infinia-orange">Supprimer mon compte</Link>.</p>
         <h2 className="mb-4 mt-10 text-xl">Simulations</h2>
         <p>Les résultats du simulateur sont indicatifs et ne constituent ni une offre ni un engagement de crédit.</p>
       </section>
