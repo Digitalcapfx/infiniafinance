@@ -43,7 +43,19 @@ Règles appliquées (charte p. 5 et 8) :
 - jamais sur le bleu (le bandeau supérieur bleu ne contient que du texte blanc) ;
 - jamais déformé : le composant `Logo` conserve le ratio d'origine ;
 - pas d'ombre, de contour ni de recoloration ;
-- les courbes décoratives (`PageHero`, bannière) sont des arcs simples, jamais un symbole d'infini.
+- le visuel d'identité (couverture de la charte : réseau de points et infini orange sur fond bleu) est
+  un décor, il ne remplace jamais le logo et ne se pose pas dessous.
+
+## Visuel d'identité
+
+Redessiné en vectoriel d'après `identite.png` (161 × 439 px, trop petit pour être agrandi) :
+
+| Fichier (`frontend/public/brand/`) | Usage |
+|---|---|
+| `motif-vertical.svg` | Bande à droite de la bannière d'accueil (ordinateur), classe `motif-vertical` |
+| `motif-horizontal.svg` | Bandeaux de toutes les pages intérieures (`PageHero`), chiffres clés, newsletter : composant `Motif` + classe `fond-identite` |
+
+Sur téléphone le motif est atténué derrière les textes pour garder un bon contraste.
 
 ## Formes
 

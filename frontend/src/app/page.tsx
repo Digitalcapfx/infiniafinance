@@ -9,6 +9,7 @@ import DigitalServices from "@/components/home/DigitalServices";
 import KeyFigures from "@/components/home/KeyFigures";
 import MetierPicker from "@/components/home/MetierPicker";
 import Partners from "@/components/home/Partners";
+import Motif from "@/components/ui/Motif";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { getAgencies, getCredits, getHome } from "@/lib/api";
 import { PARTENAIRES_PAR_DEFAUT } from "@/lib/partners";
@@ -43,6 +44,8 @@ export default async function HomePage() {
         <Image src="/images/informel/couturiere-atelier.webp" alt="Couturière dans son atelier" fill priority sizes="100vw"
           className="-z-10 object-cover" style={{ objectPosition: "60% 30%" }} />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-infinia-night via-infinia-night/70 to-infinia-blue/30 lg:bg-gradient-to-r lg:from-infinia-night lg:via-infinia-night/75 lg:to-transparent" aria-hidden />
+        {/* Visuel d'identité : bande verticale sur ordinateur, bandeau sous la photo sur téléphone */}
+        <div aria-hidden className="motif-vertical absolute inset-y-0 right-0 hidden w-56 lg:block" />
         <div className="container-infinia flex min-h-[560px] flex-col justify-end py-12 sm:min-h-[600px] lg:justify-center lg:py-20">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-infinia-cyan">Microfinance de proximité · Cameroun</p>
@@ -58,6 +61,9 @@ export default async function HomePage() {
               <span>Établissement de microfinance de 2<sup>e</sup> catégorie agréé</span>
             </p>
           </div>
+        </div>
+        <div aria-hidden className="fond-identite relative h-28 overflow-hidden lg:hidden">
+          <Motif className="!w-full !opacity-100 ![mask-image:none]" />
         </div>
       </section>
 
@@ -172,10 +178,8 @@ export default async function HomePage() {
 
       {/* 9. Newsletter */}
       <section className="container-infinia pt-4">
-        <div className="relative overflow-hidden rounded-[2rem] bg-infinia-blue px-8 py-12 sm:px-14">
-          <svg aria-hidden className="absolute -right-10 -top-10 w-80 text-infinia-cyan/25" viewBox="0 0 200 200" fill="none">
-            <circle cx="100" cy="100" r="80" stroke="currentColor" strokeWidth="18" />
-          </svg>
+        <div className="relative overflow-hidden rounded-[2rem] fond-identite px-8 py-12 sm:px-14">
+          <Motif className="lg:!opacity-30" />
           <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-infinia-cyan">Newsletter</p>
