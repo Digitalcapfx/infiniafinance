@@ -76,6 +76,26 @@ h1, h2, h3 {
   background: linear-gradient(90deg, var(--color-infinia-blue) 0 55%, var(--color-infinia-orange) 55% 100%);
 }
 
+/* Fond bleu dégradé du visuel d'identité (couverture de la charte) */
+@utility fond-identite {
+  background: linear-gradient(115deg, #15357a 0%, #141f57 45%, #16296e 75%, #1c449c 100%);
+}
+/* Réseau de points, à droite des bandeaux ; il s'efface vers la gauche pour laisser le texte lisible */
+@utility motif-identite {
+  width: min(100%, 56rem);
+  background: url("/brand/motif-horizontal.svg") right center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent 5%, #000 60%);
+  opacity: 0.22;
+  @media (width >= 64rem) {
+    width: 58%;
+    opacity: 1;
+  }
+}
+/* Version verticale, fidèle au visuel d'origine */
+@utility motif-vertical {
+  background: url("/brand/motif-vertical.svg") center / cover no-repeat, linear-gradient(200deg, #15357a, #141f57 45%, #1c449c);
+}
+
 /* Sous-titre espacé façon bandeau « FINANCE » */
 @utility eyebrow {
   @apply text-xs font-semibold uppercase tracking-[0.3em] text-infinia-orange;
