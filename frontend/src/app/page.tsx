@@ -45,7 +45,7 @@ export default async function HomePage() {
           className="-z-10 object-cover" style={{ objectPosition: "60% 30%" }} />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-infinia-night via-infinia-night/70 to-infinia-blue/30 lg:bg-gradient-to-r lg:from-infinia-night lg:via-infinia-night/75 lg:to-transparent" aria-hidden />
         {/* Visuel d'identité : bande verticale sur ordinateur, bandeau sous la photo sur téléphone */}
-        <div aria-hidden className="motif-vertical absolute inset-y-0 right-0 hidden w-56 lg:block" />
+        <div aria-hidden className="motif-vertical absolute inset-y-0 right-0 hidden w-[28rem] lg:block" />
         <div className="container-infinia flex min-h-[560px] flex-col justify-end py-12 sm:min-h-[600px] lg:justify-center lg:py-20">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-infinia-cyan">Microfinance de proximité · Cameroun</p>
@@ -62,7 +62,7 @@ export default async function HomePage() {
             </p>
           </div>
         </div>
-        <div aria-hidden className="fond-identite relative h-28 overflow-hidden lg:hidden">
+        <div aria-hidden className="fond-identite relative h-40 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_55%)] lg:hidden">
           <Motif className="!w-full !opacity-100 ![mask-image:none]" />
         </div>
       </section>

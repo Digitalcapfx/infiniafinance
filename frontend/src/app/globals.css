@@ -91,9 +91,10 @@ h1, h2, h3 {
     opacity: 1;
   }
 }
-/* Version verticale, fidèle au visuel d'origine */
+/* Version verticale, fidèle au visuel d'origine ; le bord gauche se fond dans la photo voisine */
 @utility motif-vertical {
-  background: url("/brand/motif-vertical.svg") center / cover no-repeat, linear-gradient(200deg, #15357a, #141f57 45%, #1c449c);
+  background: url("/brand/motif-vertical.svg") right 43% / 18rem auto no-repeat, linear-gradient(200deg, #15357a, #141f57 45%, #1c449c);
+  mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.2) 20%, rgb(0 0 0 / 0.75) 42%, #000 58%);
 }
 
 /* Sous-titre espacé façon bandeau « FINANCE » */
