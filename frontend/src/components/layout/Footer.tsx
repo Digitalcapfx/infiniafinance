@@ -51,7 +51,7 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
           <p className="mt-4 font-display text-sm text-infinia-blue">{SLOGAN}</p>
           <ul className="mt-6 space-y-2.5 text-sm text-infinia-anthracite">
             <li className="flex gap-2"><MapPin size={18} className="shrink-0 text-infinia-orange" aria-hidden />{s?.address ?? "Douala, Cameroun"}</li>
-            <li className="flex gap-2"><Phone size={18} className="shrink-0 text-infinia-orange" aria-hidden />{s?.phone ?? "+237 6 99 00 00 00"}</li>
+            <li className="flex gap-2"><Phone size={18} className="shrink-0 text-infinia-orange" aria-hidden />{s?.phone ?? "+237 6 93 55 56 63"}</li>
             <li className="flex gap-2"><Mail size={18} className="shrink-0 text-infinia-orange" aria-hidden />{s?.email ?? "contact@infinia-finance.cm"}</li>
             <li className="flex gap-2"><Clock size={18} className="shrink-0 text-infinia-orange" aria-hidden />{s?.opening_hours ?? "Lun – Ven : 7h30 – 17h"}</li>
           </ul>

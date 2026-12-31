@@ -21,8 +21,8 @@ class SiteSettings(models.Model):
     hero_subtitle = models.TextField("sous-titre de la bannière", default=(
         "Couturières, commerçantes, pousseurs, bayam-sellam, artisans : épargnez au quotidien "
         "et financez vos projets avec un partenaire de proximité."))
-    phone = models.CharField("téléphone", max_length=40, default="+237 6 99 00 00 00")
-    whatsapp = models.CharField(max_length=40, blank=True, default="+237 6 99 00 00 00")
+    phone = models.CharField("téléphone", max_length=40, default="+237 6 93 55 56 63")
+    whatsapp = models.CharField(max_length=40, blank=True, default="+237 6 93 55 56 63")
     email = models.EmailField(default="contact@infinia-finance.cm")
     address = models.CharField("adresse du siège", max_length=255, default="Douala, Cameroun")
     opening_hours = models.CharField("horaires", max_length=120, default="Lun – Ven : 7h30 – 17h ; Sam : 8h – 13h")

@@ -114,7 +114,7 @@ CREDITS = [
 
 AGENCIES = [
     dict(name="Siège – Douala Akwa", city="Douala", district="Akwa", address="Boulevard de la Liberté, Akwa",
-         phone="+237 6 99 00 00 00", is_head_office=True, latitude=4.0503, longitude=9.6982),
+         phone="+237 6 93 55 56 63", is_head_office=True, latitude=4.0503, longitude=9.6982),
     dict(name="Agence Douala Marché Central", city="Douala", district="Marché Central",
          address="Face entrée principale du Marché Central", phone="+237 6 99 00 00 01", latitude=4.0469, longitude=9.7068),
     dict(name="Agence Douala Bonabéri", city="Douala", district="Bonabéri", address="Carrefour Ancienne Route",
